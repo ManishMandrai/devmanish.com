@@ -88,11 +88,11 @@ const STRENGTH_TABS = [
 
 export default function MyStrength() {
     // refs for the 4 marquee rows
-    const r1 = useRef(null);
-    const r2 = useRef(null);
-    const r3 = useRef(null);
-    const r4 = useRef(null);
-    const timelinesRef = useRef([]);
+    // const r1 = useRef(null);
+    // const r2 = useRef(null);
+    // const r3 = useRef(null);
+    // const r4 = useRef(null);
+    // const timelinesRef = useRef([]);
 
     // Strength card: which tab is active + swipe tracking (mobile)
     const [activeTab, setActiveTab] = useState(0);
@@ -233,61 +233,61 @@ export default function MyStrength() {
         { label: "Vercel", Icon: SiVercel, color: "#000000" },
     ];
 
-    const animateRow = (ref, direction = "ltr", speed = 40) => {
-        const el = ref.current;
-        if (!el) return;
+    // const animateRow = (ref, direction = "ltr", speed = 40) => {
+    //     const el = ref.current;
+    //     if (!el) return;
 
-        // Clear any existing animations
-        gsap.killTweensOf(el);
+    //     // Clear any existing animations
+    //     gsap.killTweensOf(el);
 
-        // Get the total width of one set of items
-        const firstChild = el.firstElementChild;
-        const totalWidth = firstChild ? firstChild.offsetWidth : 0;
+    //     // Get the total width of one set of items
+    //     const firstChild = el.firstElementChild;
+    //     const totalWidth = firstChild ? firstChild.offsetWidth : 0;
 
-        // Set initial position based on direction
-        const startX = direction === "ltr" ? 0 : -totalWidth;
-        const endX = direction === "ltr" ? -totalWidth : 0;
+    //     // Set initial position based on direction
+    //     const startX = direction === "ltr" ? 0 : -totalWidth;
+    //     const endX = direction === "ltr" ? -totalWidth : 0;
 
-        // Set initial position
-        gsap.set(el, { x: startX });
+    //     // Set initial position
+    //     gsap.set(el, { x: startX });
 
-        // Create the animation with seamless infinite loop
-        const tl = gsap.timeline({ repeat: -1 });
+    //     // Create the animation with seamless infinite loop
+    //     const tl = gsap.timeline({ repeat: -1 });
 
-        // Animate to end position
-        tl.to(el, {
-            x: endX,
-            duration: speed,
-            ease: "none",
-            // When the animation repeats, it will seamlessly continue
-            // because we're not resetting the position
-        });
+    //     // Animate to end position
+    //     tl.to(el, {
+    //         x: endX,
+    //         duration: speed,
+    //         ease: "none",
+    //         // When the animation repeats, it will seamlessly continue
+    //         // because we're not resetting the position
+    //     });
 
-        // Store timeline for cleanup
-        timelinesRef.current.push(tl);
-    };
+    //     // Store timeline for cleanup
+    //     timelinesRef.current.push(tl);
+    // };
 
-    useEffect(() => {
-        // Start animations after a brief delay to ensure DOM is ready
-        const timeoutId = setTimeout(() => {
-            // Clear any existing timelines
-            timelinesRef.current.forEach((tl) => tl.kill());
-            timelinesRef.current = [];
+    // useEffect(() => {
+    //     // Start animations after a brief delay to ensure DOM is ready
+    //     const timeoutId = setTimeout(() => {
+    //         // Clear any existing timelines
+    //         timelinesRef.current.forEach((tl) => tl.kill());
+    //         timelinesRef.current = [];
 
-            // Animate rows with correct directions
-            animateRow(r1, "ltr", 22); // Row 1 → Left to Right
-            animateRow(r2, "rtl", 28); // Row 2 → Right to Left
-            animateRow(r3, "ltr", 24); // Row 3 → Left to Right
-            animateRow(r4, "rtl", 30); // Row 4 → Right to Left
-        }, 100);
+    //         // Animate rows with correct directions
+    //         animateRow(r1, "ltr", 22); // Row 1 → Left to Right
+    //         animateRow(r2, "rtl", 28); // Row 2 → Right to Left
+    //         animateRow(r3, "ltr", 24); // Row 3 → Left to Right
+    //         animateRow(r4, "rtl", 30); // Row 4 → Right to Left
+    //     }, 100);
 
-        return () => {
-            clearTimeout(timeoutId);
-            // Kill all animations on cleanup
-            timelinesRef.current.forEach((tl) => tl.kill());
-            gsap.killTweensOf([r1.current, r2.current, r3.current, r4.current]);
-        };
-    }, []);
+    //     return () => {
+    //         clearTimeout(timeoutId);
+    //         // Kill all animations on cleanup
+    //         timelinesRef.current.forEach((tl) => tl.kill());
+    //         gsap.killTweensOf([r1.current, r2.current, r3.current, r4.current]);
+    //     };
+    // }, []);
 
     // Single pill markup with icon (icon colored by brand color)
     const SkillPill = ({ item }) => {
@@ -307,14 +307,14 @@ export default function MyStrength() {
     };
 
     // Duplicate helper: render 3 copies for better seamless looping
-    const DuplicateRow = ({ items, innerRef }) => (
+    const DuplicateRow = ({ items, direction = "ltr", speed = 30 }) => (
         <div className="overflow-hidden w-full py-2">
             <div
-                ref={innerRef}
-                className="flex gap-4 items-center"
-                style={{ width: "max-content" }}
+                className="marquee-track"
+                style={{
+                    animation: `marquee-${direction} ${speed}s linear infinite`,
+                }}
             >
-                {/* Render 3 copies for smoother continuous motion */}
                 {[...Array(3)].map((_, copyIndex) => (
                     <div key={copyIndex} className="flex gap-4">
                         {items.map((it, i) => (
@@ -325,6 +325,33 @@ export default function MyStrength() {
             </div>
         </div>
     );
+
+
+    const MarqueeStyles = () => (
+        <style>{`
+        @keyframes marquee-ltr {
+            0%   { transform: translateX(-33.3333%); }
+            100% { transform: translateX(0%); }
+        }
+        @keyframes marquee-rtl {
+            0%   { transform: translateX(0%); }
+            100% { transform: translateX(-33.3333%); }
+        }
+        .marquee-track {
+            width: max-content;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            will-change: transform;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+    `}</style>
+    );
+
+
+
 
     // The rest of your component remains the same...
     return (
@@ -349,11 +376,12 @@ export default function MyStrength() {
                         </h3>
 
                         {/* top area: four marquee strips */}
-                        <div className="space-y-1  mb-2">
-                            <DuplicateRow items={skillsRow1} innerRef={r1} />
-                            <DuplicateRow items={skillsRow2} innerRef={r2} />
-                            <DuplicateRow items={skillsRow3} innerRef={r3} />
-                            <DuplicateRow items={skillsRow4} innerRef={r4} />
+                        <div className="space-y-1 mb-2">
+                            <MarqueeStyles />
+                            <DuplicateRow items={skillsRow1} direction="ltr" speed={22} />
+                            <DuplicateRow items={skillsRow2} direction="rtl" speed={28} />
+                            <DuplicateRow items={skillsRow3} direction="ltr" speed={24} />
+                            <DuplicateRow items={skillsRow4} direction="rtl" speed={30} />
                         </div>
 
                         {lastCommit && (
