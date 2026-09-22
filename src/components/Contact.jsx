@@ -1,12 +1,9 @@
 import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import useTheme from "../hooks/useThemeHook";
 
 const Contact = () => {
   const formRef = useRef();
   const [sent, setSent] = useState(false);
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
 
   const sendEmail = (e) => {
     e.preventDefault();
@@ -25,48 +22,44 @@ const Contact = () => {
       });
   };
 
-  const cardBg = isDark ? "#0d0d0d" : "#ffffff";
-  const headerBg = isDark ? "#161616" : "#f8f8f7";
-  const borderColor = isDark ? "#2a2a2a" : "#e5e5e3";
-  const textColor = isDark ? "#e8e6df" : "#1a1a1a";
-  const mutedText = isDark ? "#8a8a86" : "#6b6b68";
-  const placeholderColor = isDark ? "#5c5c58" : "#a3a3a0";
-
   const fieldClasses = `
+    contact-field
     w-full bg-transparent
     font-mono text-sm py-2.5 px-1
     focus:outline-none
     transition-colors duration-200
+    border-b border-[var(--btn-border)]
+    text-[var(--text-primary)]
   `;
 
   return (
     <section className="max-w-3xl mx-auto px-4 py-16">
-   
-
       {/* Terminal window */}
       <div
-        className="rounded-xl overflow-hidden shadow-sm border"
-        style={{ backgroundColor: cardBg, borderColor }}
+        className="
+          rounded-xl overflow-hidden shadow-sm border
+          border-[var(--btn-border)]
+          bg-[var(--btn-bg)]
+          backdrop-blur-md
+          text-[var(--text-primary)]
+        "
       >
         {/* Title bar */}
         <div
-          className="flex items-center gap-2 px-4 py-3 border-b"
-          style={{ backgroundColor: headerBg, borderColor }}
+          className="flex items-center gap-2 px-4 py-3 border-b border-[var(--btn-border)]"
+          style={{ backgroundColor: "color-mix(in srgb, var(--text-primary) 4%, transparent)" }}
         >
           <span className="w-3 h-3 rounded-full bg-[#ff5f56]" />
           <span className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
           <span className="w-3 h-3 rounded-full bg-[#27c93f]" />
-          <span
-            className="ml-2 text-xs font-mono"
-            style={{ color: mutedText }}
-          >
+          <span className="ml-2 text-xs font-mono opacity-60">
             contact.tsx
           </span>
         </div>
 
         {/* Body */}
         <div className="p-6">
-          <p className="font-mono text-sm mb-6" style={{ color: textColor }}>
+          <p className="font-mono text-sm mb-6">
             <span className="text-emerald-600 dark:text-emerald-400">$</span>{" "}
             send_message --to=manish
             <span className="text-emerald-600 dark:text-emerald-400 animate-pulse">
@@ -81,10 +74,6 @@ const Contact = () => {
                 name="to_name"
                 placeholder="name"
                 className={fieldClasses}
-                style={{
-                  color: textColor,
-                  borderBottom: `1px solid ${borderColor}`,
-                }}
                 required
               />
               <input
@@ -92,10 +81,6 @@ const Contact = () => {
                 name="your_Email"
                 placeholder="email"
                 className={fieldClasses}
-                style={{
-                  color: textColor,
-                  borderBottom: `1px solid ${borderColor}`,
-                }}
                 required
               />
             </div>
@@ -105,10 +90,6 @@ const Contact = () => {
               name="subject"
               placeholder="subject (optional)"
               className={fieldClasses}
-              style={{
-                color: textColor,
-                borderBottom: `1px solid ${borderColor}`,
-              }}
             />
 
             <textarea
@@ -116,10 +97,6 @@ const Contact = () => {
               rows="4"
               placeholder="message"
               className={`${fieldClasses} resize-none`}
-              style={{
-                color: textColor,
-                borderBottom: `1px solid ${borderColor}`,
-              }}
               required
             ></textarea>
 
@@ -147,9 +124,9 @@ const Contact = () => {
       </div>
 
       <style>{`
-        section input::placeholder,
-        section textarea::placeholder {
-          color: ${placeholderColor};
+        .contact-field::placeholder {
+          color: var(--text-primary);
+          opacity: 0.45;
         }
       `}</style>
     </section>
