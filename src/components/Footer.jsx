@@ -1,98 +1,34 @@
 import React, { useState } from "react";
-// import manish from "../assets/logodrk.png";
-import { FaInstagram, FaLinkedinIn, FaGithub } from "react-icons/fa";
-import { CiLinkedin } from "react-icons/ci";
-import { Link, NavLink } from "react-router-dom";
-import About from "../pages/About";
-import Testimonials from "../pages/Testimonials";
-import HireMe from "../pages/HireMe";
-import { FaXTwitter } from "react-icons/fa6";
-import LogoDark from "../assets/logow.svg";
-import LogoLight from "../assets/logob.svg";
-import useTheme from "../hooks/useThemeHook";
-import Socialicons from "./Socialicons";
+import { FaHeart } from "react-icons/fa";
 
 const Footer = () => {
-  const { theme,  } = useTheme();
   const [currentYear] = useState(new Date().getFullYear());
 
   return (
-    <footer className="border-t pt-10 pb-2">
-      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-        {/* Logo Section */}
-        <div className="flex flex-col items-center lg:items-start space-y-4">
-               <NavLink to="/" className="flex items-center">
-                 {" "}
-                 <img
-                   src={theme === "dark" ? LogoDark : LogoLight}
-                   alt="MANISH"
-                   className="w-40 transition-all"
-                 />{" "}
-               </NavLink>
+    <footer className=" mx-auto px-2 py-4">
+      <div
+        className="
+          rounded-2xl border border-[var(--btn-border)]
+          bg-[var(--btn-bg)] backdrop-blur-md
+          px-2 py-4 sm:px-6
+          flex flex-wrap items-center justify-center sm:justify-between
+          gap-3
+          font-mono text-sm
+          text-center sm:text-left
+        "
+      >
+        <p className="text-[var(--text-primary)]">
+          <span className="text-emerald-600 dark:text-emerald-400">
+            manish@portfolio
+          </span>
+          <span className="opacity-50"> :~$ </span>
+          <span className="font-semibold">echo "thanks for scrolling"</span>
+          {/* <span className="text-emerald-600 dark:text-emerald-400">_</span> */}
+        </p>
 
-          <div className="flex space-x-4">
-            <Socialicons />
-          </div>
-        </div>
-
-        {/* Quick Links Section */}
-        <div className="flex flex-col items-center lg:items-center space-y-4 text-center">
-          <h4 className="font-semibold mb-4">Quick Links</h4>
-          <ul className="flex flex-col space-y-2">
-            <li>
-              <Link to="/about" className="font-medium">
-                About
-              </Link>
-            </li>
-            {/* <li>
-              <Link to="/Testimonials" className="font-medium">
-                Testimonials
-              </Link>
-            </li> */}
-            <li>
-              <Link to="/hireme" className="font-medium">
-                Hire Me
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div className="flex flex-col items-center lg:items-end space-y-4">
-          <div className="w-28 h-[2px] sm:hidden bg-black"></div>
-
-          <button
-            className="
-      text-sm px-4 py-2 
-      rounded border-2 border-[var(--btn-border)]
-      bg-[var(--btn-bg)] backdrop-blur-md
-      text-[var(--text-primary)]
-      shadow-sm hover:shadow-md 
-      transition duration-200
-      relative
-      group
-    "
-            style={{
-              width: "240px",
-              minHeight: "40px",
-            }}
-          >
-            {/* Default text */}
-            <span className="block group-hover:hidden">
-              23°16'07.0"N 77°28'31.0"E
-            </span>
-
-            {/* Hover text */}
-            <span className="hidden group-hover:block">Bhopal (INDIA)</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Footer Bottom Section */}
-      <div className="mt-8 border-t border-gray-700 pt-4 pb-0 mb-0 text-center">
-        <div className="text-[12px]">
-          © {currentYear} Manish Kumar. All Rights Reserved.
-        </div>
-        <div className="text-[12px]">Developed with ❤️ by Manish</div>
+        <p className="flex items-center gap-1.5 text-xs text-[var(--text-primary)] opacity-60">
+          <span>&copy; {currentYear} &middot; Built with ❤️ by Manish</span>
+        </p>
       </div>
     </footer>
   );
