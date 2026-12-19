@@ -37,20 +37,15 @@ const projectData = [
         title: "WhatsApp AI Agent",
         category: "Projects",
         description:
-            "Built a restaurant AI agent that handles customer queries over WhatsApp using Twilio webhooks and Groq LLM, currently being piloted with a restaurant client. Designed a stateless Express backend to route, process, and respond to real-time WhatsApp messages.",
+            "Built a WhatsApp AI agent on the Meta WhatsApp Cloud API and Groq LLM, currently being piloted with a restaurant client. Handles webhooks, per-user conversation memory, Hindi/English/Hinglish replies and config-driven business prompts, with fallback replies when the LLM fails.",
         skills: [
             { label: "Node.js", icon: FaNodeJs, color: "#5FA04E" },
             { label: "Express", icon: SiExpress, color: "#000000" },
             { label: "Groq AI", icon: FaRobot, color: "#F55036" },
-            { label: "Twilio", icon: SiTwilio, color: "#F22F46" },
-            { label: "WhatsApp API", icon: FaWhatsapp, color: "#25D366" }
+            { label: "WhatsApp Cloud API", icon: FaWhatsapp, color: "#25D366" }
         ],
-        media: [
-            { type: "image", url: wpai1 },
-            { type: "image", url: wpai2 }
-        ],
-        // liveLink: "",
-        github: "https://github.com/ManishMandrai/restaurant-ai-agent",
+        liveLink: "https://manishai.xyz",
+        github: "https://github.com/ManishMandrai/AI_Agent",
     },
 
     // --------------------------------------------------
@@ -74,7 +69,7 @@ const projectData = [
             { type: "image", url: resumeai1 },
             { type: "image", url: resumeai2 }
         ],
-        liveLink: "https://github.com/ManishMandrai/restaurant-ai-agent",
+        liveLink: "https://airesume-xi.vercel.app/",
         github: "https://github.com/ManishMandrai/resume-tailor",
     },
 
@@ -96,7 +91,7 @@ const projectData = [
             { type: "image", url: "/assets/dev1.png" },
             { type: "image", url: "/assets/dev2.png" }
         ],
-        liveLink: "https://devmanish.com",
+        liveLink: "https://devmanishhh.vercel.app",
         github: "https://github.com/ManishMandrai",
     },
 
@@ -160,7 +155,7 @@ const projectData = [
             { type: "image", url: "/assets/url1.png" },
             { type: "image", url: "/assets/url2.png" }
         ],
-        liveLink: "https://hello-hii-986h.vercel.app/",
+        liveLink: "https://tiny-link-xi-sandy.vercel.app/",
         github: "https://github.com/ManishMandrai/tiny-link",
     },
 
