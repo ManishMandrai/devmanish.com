@@ -18,10 +18,10 @@ import {
     SiFramer,
 } from "react-icons/si";
 
-import resumeai1 from "../assets/resumeai1.png";
-import resumeai2 from "../assets/resumeai2.png";
-import wpai1 from "../assets/wpai1.png";
-import wpai2 from "../assets/wpai2.png";
+import resumeai1 from "../assets/resumeai1.webp";
+import resumeai2 from "../assets/resumeai2.webp";
+import wpai1 from "../assets/wpai1.webp";
+import wpai2 from "../assets/wpai2.webp";
 
 // --------------------------------------------------
 // FINAL SORTED PROJECT LIST (NEW → OLD)
@@ -88,8 +88,8 @@ const projectData = [
             { label: "JavaScript", icon: SiJavascript, color: "#F7DF1E" }
         ],
         media: [
-            { type: "image", url: "/assets/dev1.png" },
-            { type: "image", url: "/assets/dev2.png" }
+            { type: "image", url: "/assets/dev1.webp" },
+            { type: "image", url: "/assets/dev2.webp" }
         ],
         liveLink: "https://devmanishhh.vercel.app",
         github: "https://github.com/ManishMandrai",
@@ -110,8 +110,8 @@ const projectData = [
             { label: "Automation", icon: SiJavascript, color: "#FF9800" }
         ],
         media: [
-            { type: "image", url: "/assets/apply1.png" },
-            { type: "image", url: "/assets/apply2.png" }
+            { type: "image", url: "/assets/apply1.webp" },
+            { type: "image", url: "/assets/apply2.webp" }
         ],
         github: "https://github.com/ManishMandrai/naukri-auto-applier",
     },
@@ -131,8 +131,8 @@ const projectData = [
             { label: "JavaScript", icon: SiJavascript, color: "#F7DF1E" }
         ],
         media: [
-            { type: "image", url: "/assets/tbff1.png" },
-            { type: "image", url: "/assets/tbff2.png" }
+            { type: "image", url: "/assets/tbff1.webp" },
+            { type: "image", url: "/assets/tbff2.webp" }
         ],
         liveLink: "https://thebhopalfilmfestival.com",
     },
@@ -152,8 +152,8 @@ const projectData = [
             { label: "PostgreSQL", icon: SiPostgresql, color: "#336791" }
         ],
         media: [
-            { type: "image", url: "/assets/url1.png" },
-            { type: "image", url: "/assets/url2.png" }
+            { type: "image", url: "/assets/url1.webp" },
+            { type: "image", url: "/assets/url2.webp" }
         ],
         liveLink: "https://tiny-link-xi-sandy.vercel.app/",
         github: "https://github.com/ManishMandrai/tiny-link",
@@ -174,8 +174,8 @@ const projectData = [
             { label: "Tailwind", icon: SiTailwindcss, color: "#38BDF8" }
         ],
         media: [
-            { type: "image", url: "/assets/chat1.png" },
-            { type: "image", url: "/assets/chat2.png" }
+            { type: "image", url: "/assets/chat1.webp" },
+            { type: "image", url: "/assets/chat2.webp" }
         ],
         liveLink: "https://hello-hii-chat-app.vercel.app/",
         github: "https://github.com/ManishMandrai/hello-hii",
@@ -196,8 +196,8 @@ const projectData = [
             { label: "MongoDB", icon: SiMongodb, color: "#4DB33D" }
         ],
         media: [
-            { type: "image", url: "/assets/matural1.png" },
-            { type: "image", url: "/assets/matural2.png" }
+            { type: "image", url: "/assets/matural1.webp" },
+            { type: "image", url: "/assets/matural2.webp" }
         ],
         // github: "https://github.com/ManishMandrai",
         liveLink: "https://matural.shop",
@@ -218,8 +218,8 @@ const projectData = [
             { label: "Tailwind", icon: SiTailwindcss, color: "#38BDF8" }
         ],
         media: [
-            { type: "image", url: "/assets/mab1.png" },
-            { type: "image", url: "/assets/mab2.png" }
+            { type: "image", url: "/assets/mab1.webp" },
+            { type: "image", url: "/assets/mab2.webp" }
         ],
         liveLink: "https://myappbroker.com",
     },
@@ -240,8 +240,8 @@ const projectData = [
         ],
         media: [
             { type: "video", url: "https://www.youtube.com/watch?v=uPTxeoC_MuM" },
-            { type: "image", url: "/assets/ecom1.png" },
-            { type: "image", url: "/assets/ecom2.png" }
+            { type: "image", url: "/assets/ecom1.webp" },
+            { type: "image", url: "/assets/ecom2.webp" }
         ],
         github: "https://github.com/ManishMandrai/Manish.Shoping_App",
         liveLink: "https://manish-shoping-app.vercel.app/",
@@ -262,7 +262,7 @@ const projectData = [
             { label: "Tailwind", icon: SiTailwindcss, color: "#38BDF8" }
         ],
         media: [
-            { type: "image", url: "/assets/bot1.png" },
+            { type: "image", url: "/assets/bot1.webp" },
             { type: "image", url: "/assets/bot2.png" }
         ],
         liveLink: "https://gemini-clone-ashen-three.vercel.app/",
