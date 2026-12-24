@@ -370,9 +370,9 @@ export default function Hero() {
                         className="flex justify-center items-center relative"
                     >
                         <div className="w-full flex justify-center items-center transition-transform hover:-translate-y-4">
-                           <Suspense fallback={<div className="w-full h-[350px] sm:h-[450px]" />}>
-  <ThreeLaptop />
-</Suspense>
+                            {/* <Suspense fallback={<div className="w-full h-[350px] sm:h-[450px]" />}>
+                                <ThreeLaptop />
+                            </Suspense> */}
                         </div>
                     </div>
                     <div className="flex md:hidden mt-6 align-center justify-center">
