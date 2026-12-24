@@ -16,6 +16,7 @@ import TextChange from "./TextChange";
 import { FiBriefcase, FiClock, FiChevronDown } from "react-icons/fi";
 import { DownloadIcon, ChatIcon } from "@heroicons/react/outline";
 import projectData from "../data/projectData";
+import ClaudeCard from "./ClaudeCard";   // replaces the IdCard import
 
 const ThreeLaptop = lazy(() => import("./ThreeLaptop"));
 
@@ -365,16 +366,23 @@ export default function Hero() {
                     </div>
 
                     {/* RIGHT COLUMN */}
-                    <div
+                    {/* RIGHT COLUMN */}
+                    <div ref={rightRef} className="flex justify-center items-center relative">
+                        <div className="w-full flex justify-center items-center">
+                            <ClaudeCard />
+                        </div>
+                    </div>
+                    {/* <div
                         ref={rightRef}
                         className="flex justify-center items-center relative"
                     >
                         <div className="w-full flex justify-center items-center transition-transform hover:-translate-y-4">
-                            {/* <Suspense fallback={<div className="w-full h-[350px] sm:h-[450px]" />}>
+                            <Suspense fallback={<div className="w-full h-[350px] sm:h-[450px]" />}>
                                 <ThreeLaptop />
-                            </Suspense> */}
+                            </Suspense>                       
                         </div>
-                    </div>
+                    </div> */}
+
                     <div className="flex md:hidden mt-6 align-center justify-center">
                         <Badges />
                     </div>
