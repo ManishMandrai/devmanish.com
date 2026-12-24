@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, lazy, Suspense } from "react";
 import { gsap } from "gsap";
 import { Link } from "react-router-dom";
 import {
@@ -12,10 +12,13 @@ import {
 } from "react-icons/si";
 import Socialicons from "./Socialicons";
 import TextChange from "./TextChange";
-import ThreeLaptop from "./ThreeLaptop";
+// import ThreeLaptop from "./ThreeLaptop";
 import { FiBriefcase, FiClock, FiChevronDown } from "react-icons/fi";
 import { DownloadIcon, ChatIcon } from "@heroicons/react/outline";
 import projectData from "../data/projectData";
+
+const ThreeLaptop = lazy(() => import("./ThreeLaptop"));
+
 
 // Earliest professional start date (MyAppBroker freelance, Jan 2025).
 // Experience badge is computed from this so it never goes stale again.
@@ -367,7 +370,9 @@ export default function Hero() {
                         className="flex justify-center items-center relative"
                     >
                         <div className="w-full flex justify-center items-center transition-transform hover:-translate-y-4">
-                            <ThreeLaptop />
+                           <Suspense fallback={<div className="w-full h-[350px] sm:h-[450px]" />}>
+  <ThreeLaptop />
+</Suspense>
                         </div>
                     </div>
                     <div className="flex md:hidden mt-6 align-center justify-center">
