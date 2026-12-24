@@ -60,7 +60,7 @@ const CONTACTS = [
 ];
 
 const muted = "text-[var(--text-secondary)]";
-const box = "rounded-xl border border-[var(--text-primary)]/10 bg-[var(--text-primary)]/5";
+const box = "rounded-md border border-[var(--text-primary)]/10 bg-[var(--text-primary)]/5";
 const external = { target: "_blank", rel: "noreferrer" };
 
 function Extra({ id }) {
@@ -72,7 +72,7 @@ function Extra({ id }) {
                         <div className={muted}>Full Stack Developer, Bhopal, India</div>
                         <p>Currently deep into <b>LLMs, agents</b> and Next.js.</p>
                     </div>
-                <img src={photo} alt="Manish Kumar" className="-mt-9 h-34 w-30 shrink-0 rounded-lg object-cover" />
+                <img src={photo} alt="Manish Kumar" className="-mt-9 h-34 w-30 shrink-0 rounded-sm object-cover" />
                 </div>
                 <div>
                     <h3 className="mb-1 text-[13px] font-bold">How I work</h3>
@@ -162,7 +162,7 @@ const hover = "hover:bg-[var(--text-primary)]/5";
 function Item({ children, selected, ...props }) {
     return (
         <button type="button" {...props}
-            className={`flex w-full shrink-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs ${hover} ${selected ? "bg-[var(--text-primary)]/10 font-bold" : ""}`}>
+            className={`flex w-full shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs ${hover} ${selected ? "bg-[var(--text-primary)]/10 font-bold" : ""}`}>
             {children}
         </button>
     );
@@ -217,7 +217,7 @@ export default function ClaudeCard() {
     );
 
     return (
-        <div className="hidden md:flex h-[540px] w-full overflow-hidden rounded-2xl border border-[var(--text-primary)]/15 bg-[var(--surface)] text-left text-[var(--text-primary)] shadow-[0_20px_40px_rgba(0,0,0,0.25)]">
+        <div className="hidden relative top-8  md:flex h-[540px]  w-full overflow-hidden rounded-md border border-[var(--text-primary)]/15 bg-[var(--surface)] text-left text-[var(--text-primary)] shadow-[0_20px_40px_rgba(0,0,0,0.25)]">
             {sidebar && (
                 <aside className="flex w-[160px] shrink-0 flex-col border-r border-[var(--text-primary)]/10 bg-[var(--bg)]">
                     <div className="flex items-center justify-between px-3 py-2.5">
@@ -284,7 +284,7 @@ export default function ClaudeCard() {
                     {page === "unknown" && <p className={`text-xs ${muted}`}>Try one of the topics in the sidebar.</p>}
                 </div>
 
-                <form onSubmit={send} className="m-3 mt-0 rounded-2xl border border-[var(--text-primary)]/15 bg-[var(--text-primary)]/5 p-2.5">
+                <form onSubmit={send} className="m-3 mt-0 rounded-md border border-[var(--text-primary)]/15 bg-[var(--text-primary)]/5 p-2.5">
                     <input ref={input} value={draft} onChange={(e) => setDraft(e.target.value)}
                         aria-label="Ask about Manish" placeholder="Ask about Manish’s work…"
                         className="w-full bg-transparent px-1 text-xs outline-none" />
