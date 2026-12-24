@@ -6,7 +6,8 @@ import {
     SiFirebase, SiCloudinary, SiKotlin, SiGooglegemini, SiRazorpay, SiPuppeteer, SiVite,
 } from "react-icons/si";
 import experience from "../data/ExperienceData";
-import photo from "../assets/manish.png";
+// import photo from "../assets/manish.png";
+import photo from "../assets/manish.webp";
 
 const TABS = [
     { id: "overview", label: "Portfolio overview", title: "What would you like to explore?", keys: /overview|home|hello|^hi\b/i },
@@ -65,13 +66,13 @@ const external = { target: "_blank", rel: "noreferrer" };
 function Extra({ id }) {
     if (id === "about")
         return (
-            <div className="space-y-3 text-xs leading-relaxed">
+    <div className="space-y-3 text-xs leading-relaxed">
                 <div className="flex gap-3">
                     <div className="min-w-0 flex-1 space-y-2">
                         <div className={muted}>Full Stack Developer, Bhopal, India</div>
-                        <p>I build products end-to-end: the interface, the API, the database and, lately, the <b>LLM behind it</b>.</p>
+                        <p>Currently deep into <b>LLMs, agents</b> and Next.js.</p>
                     </div>
-                    <img src={photo} alt="Manish Kumar" className="h-28 w-24 shrink-0 rounded-lg object-cover" />
+                <img src={photo} alt="Manish Kumar" className="-mt-9 h-34 w-30 shrink-0 rounded-lg object-cover" />
                 </div>
                 <div>
                     <h3 className="mb-1 text-[13px] font-bold">How I work</h3>
