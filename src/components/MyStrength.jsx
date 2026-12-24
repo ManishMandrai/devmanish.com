@@ -393,6 +393,7 @@ export default function MyStrength() {
 
                         <div className="mt-2 flex justify-center">
                             <img
+                            loading="lazy"
                                 src="https://github-readme-streak-stats.herokuapp.com/?user=ManishMandrai&theme=transparent&hide_border=true"
                                 alt="GitHub Streak"
                                 className=" rounded-lg"
