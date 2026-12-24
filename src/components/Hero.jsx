@@ -174,7 +174,7 @@ export default function Hero() {
 
                 {/* Text */}
                 <div className="mt-1 leading-tight">
-                    <p className="text-sm opacity-80">{projectCount}+ Projects</p>
+                    <p className="text-sm opacity-80">10+ Projects</p>
                 </div>
             </div>
 
@@ -256,7 +256,7 @@ export default function Hero() {
                                 className="font-semibold text-lg leading-relaxed "
                                 dangerouslySetInnerHTML={{
                                     __html:
-                                        "Building products end-to-end — from database to deployment to the person actually using it."
+                                        "I build web apps with React and Node, and I keep improving them."
                                             .split(" ")
                                             .map(
                                                 (word) =>

@@ -1,6 +1,7 @@
 import React from "react";
 import { FaTwitter, FaLinkedin } from "react-icons/fa";
-import Photo from "../assets/manish.png";
+// import Photo from "../assets/manish.png";
+import Photo from "../assets/manish.webp";
 import BarGraph from "../components/BarGraph";
 import SkillsAssemble from "../components/SkillsAssemble";
 import { Car } from "lucide-react";
